@@ -18,6 +18,7 @@ function App() {
   const [overpassLocations, setOverpassLocations] = useState<Location[]>([]);
   const [isAddMode, setIsAddMode] = useState(false);
   const [submissionCoords, setSubmissionCoords] = useState<{ lat: number, lng: number } | null>(null);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   useEffect(() => {
     // Fetch Overpass Ruins in background
@@ -74,7 +75,16 @@ function App() {
         />
       )}
 
-      <Sidebar activeCategories={activeCategories} onToggleCategory={toggleCategory} />
+      <button className="mobile-menu-btn" onClick={() => setIsSidebarOpen(true)}>
+        ☰ メニュー
+      </button>
+
+      <Sidebar
+        activeCategories={activeCategories}
+        onToggleCategory={toggleCategory}
+        isOpen={isSidebarOpen}
+        onClose={() => setIsSidebarOpen(false)}
+      />
 
       <button className={`btn-add-spot ${isAddMode ? 'active' : ''}`} onClick={() => setIsAddMode(!isAddMode)}>
         {isAddMode ? '＋ キャンセル' : '＋ 新規スポット追加'}
