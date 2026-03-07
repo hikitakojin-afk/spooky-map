@@ -53,7 +53,7 @@ const createCustomIcon = (category: Category, intensity: number) => {
     const color = categoryColors[category];
     return L.divIcon({
         className: 'custom-marker-wrapper',
-        html: `<div class="custom-marker intensity-${intensity}" style="background-color: ${color}; width: 24px; height: 24px; opacity: 0.9;"></div>`,
+        html: `<div class="custom-marker intensity-${intensity}" style="background-color: ${color}; width: 24px; height: 24px; opacity: 0.9; pointer-events: none;"></div>`,
         iconSize: [24, 24],
         iconAnchor: [12, 12],
         popupAnchor: [0, -12],
@@ -71,6 +71,8 @@ const MapArea: React.FC<MapAreaProps> = ({ locations, isAddMode, onMapClick }) =
             zoom={defaultZoom}
             style={{ height: '100%', width: '100%', cursor: isAddMode ? 'crosshair' : 'grab' }}
             zoomControl={false}
+            // @ts-ignore - tap is a valid Leaflet option to fix mobile click issues
+            tap={false}
         >
             <MapResizer />
             <MapEvents onMapClick={onMapClick} isAddMode={isAddMode} />
@@ -85,7 +87,7 @@ const MapArea: React.FC<MapAreaProps> = ({ locations, isAddMode, onMapClick }) =
                     position={[location.lat, location.lng]}
                     icon={createCustomIcon(location.category, location.intensity)}
                 >
-                    <Popup closeButton={false}>
+                    <Popup closeButton={true}>
                         <div className="popup-content">
                             <div className="popup-category" style={{ color: categoryColors[location.category], border: `1px solid ${categoryColors[location.category]}` }}>
                                 {categoryLabels[location.category]}
